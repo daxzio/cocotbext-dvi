@@ -23,16 +23,16 @@ THE SOFTWARE.
 """
 
 from cocotb import start_soon
-from cocotb.triggers import FallingEdge, Timer
 from cocotb.queue import Queue
+from cocotb.triggers import FallingEdge, Timer
 
-from .version import __version__
 from .cocotbext_logger import CocoTBExtLogger
 from .diffclock import DiffClock
 from .diffobject import DiffLogicArrayObject
+from .rgb_bus import DummyRGBBus
 from .rgb_driver import RGBDriver
 from .tmds import TMDS
-from .rgb_bus import DummyRGBBus
+from .version import __version__
 
 
 class DVIDriver(CocoTBExtLogger):

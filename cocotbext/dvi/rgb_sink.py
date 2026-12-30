@@ -24,13 +24,13 @@ THE SOFTWARE.
 
 import logging
 
-from cocotb.triggers import RisingEdge, FallingEdge
 from cocotb import start_soon
+from cocotb.triggers import FallingEdge, RisingEdge
 from cocotb.utils import get_sim_time
 
-from .version import __version__
 from .cocotbext_logger import CocoTBExtLogger
 from .rgbimage import RGBImage
+from .version import __version__
 
 
 class RGBHsync:
@@ -250,7 +250,7 @@ class RGBSink(CocoTBExtLogger):
                     raise Exception(
                         f"Incorrect number of data valids per row {self.col_cnt}"
                     )
-                if not 0 == self.col_cnt:
+                if 0 != self.col_cnt:
                     self.row_cnt += 1
                 h.end_time(self.vsync.value, self.verification)
                 hsync_expected_length = h.length

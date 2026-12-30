@@ -23,11 +23,10 @@ THE SOFTWARE.
 """
 
 try:
-    from cocotb.handle import LogicObject
-    from cocotb.handle import LogicArrayObject
+    from cocotb.handle import LogicArrayObject, LogicObject
 except ImportError:
-    from cocotb.handle import ModifiableObject as LogicObject
-    from cocotb.handle import ModifiableObject as LogicArrayObject
+    from cocotb.handle import ModifiableObject as LogicArrayObject  # type: ignore
+    from cocotb.handle import ModifiableObject as LogicObject  # type: ignore
 
 
 class SignalOrVariable:
@@ -39,18 +38,14 @@ class SignalOrVariable:
 
     @property
     def value(self):
-        if isinstance(self.signal, LogicArrayObject) or isinstance(
-            self.signal, LogicObject
-        ):
+        if isinstance(self.signal, (LogicArrayObject, LogicObject)):
             return self.signal.value
         else:
             return self.signal
 
     @value.setter
     def value(self, value):
-        if isinstance(self.signal, LogicArrayObject) or isinstance(
-            self.signal, LogicObject
-        ):
+        if isinstance(self.signal, (LogicArrayObject, LogicObject)):
             self.signal.value = value
         else:
             self.signal = value
