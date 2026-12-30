@@ -27,7 +27,7 @@ try:
     from cocotb.handle import LogicArrayObject
 except ImportError:
     #     from cocotb.handle import ModifiableObject as LogicObject
-    from cocotb.handle import ModifiableObject as LogicArrayObject
+    from cocotb.handle import ModifiableObject as LogicArrayObject  # type: ignore
 
 
 class DiffLogicArrayObject(LogicArrayObject):

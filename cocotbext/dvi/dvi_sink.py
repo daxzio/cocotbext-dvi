@@ -24,16 +24,16 @@ THE SOFTWARE.
 
 import logging
 
-from cocotb.triggers import RisingEdge, FallingEdge, Timer
 from cocotb import start_soon
+from cocotb.triggers import FallingEdge, RisingEdge, Timer
 from cocotb.utils import get_sim_time
 
-from .version import __version__
 from .cocotbext_logger import CocoTBExtLogger
-from .tmds import TMDS
-from .rgbimage import RGBImage
-from .rgb_sink import RGBSink
 from .rgb_bus import DummyRGBBus
+from .rgb_sink import RGBSink
+from .rgbimage import RGBImage
+from .tmds import TMDS
+from .version import __version__
 
 
 class DVISink(CocoTBExtLogger):

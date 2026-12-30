@@ -48,7 +48,7 @@ class TMDS:
             for i in range(8):
                 e.append(None)
                 e[i] = (rgb >> i) & 0x1
-                if not 0 == i:
+                if 0 != i:
                     if xor:
                         e[i] = e[i] ^ e[i - 1]
                     else:

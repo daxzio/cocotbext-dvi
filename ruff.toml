@@ -1,0 +1,6 @@
+[lint]
+ignore = [
+    "RUF012", # mutable class attributes: cocotb_bus reads _signals and _optional_signals this way
+    "SIM102", # nested if statements
+    "TRY002", # raise Exception(...)
+]

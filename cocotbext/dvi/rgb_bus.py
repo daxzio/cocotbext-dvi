@@ -23,6 +23,7 @@ THE SOFTWARE.
 """
 
 from cocotb_bus.bus import Bus
+
 from .sigorvar import SignalOrVariable
 
 

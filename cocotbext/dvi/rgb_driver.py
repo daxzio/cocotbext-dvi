@@ -22,16 +22,16 @@ THE SOFTWARE.
 
 """
 
-from cocotb.triggers import RisingEdge
 from cocotb import start_soon
+from cocotb.triggers import RisingEdge
 from cocotb.utils import get_sim_time
 
-from .version import __version__
 from .cocotbext_logger import CocoTBExtLogger
 from .rgbimage import RGBImage
 
 # from .sigorvar import SignalOrVariable
 from .sync_driver import syncDriver
+from .version import __version__
 
 
 class RGBDriver(CocoTBExtLogger):
@@ -119,9 +119,9 @@ class RGBDriver(CocoTBExtLogger):
             ):
                 col_cnt = 0
                 self.de.value = False
-            elif (self.vsync_cnt % hsync_width) < 8:
-                self.de.value = False
-            elif (self.vsync_cnt % hsync_width) >= (8 + self.img.width):
+            elif (self.vsync_cnt % hsync_width) < 8 or (
+                self.vsync_cnt % hsync_width
+            ) >= (8 + self.img.width):
                 self.de.value = False
             else:
                 self.de.value = True
@@ -143,9 +143,7 @@ class RGBDriver(CocoTBExtLogger):
             else:
                 self.hsync.value = True
 
-            if self.vsync_cnt < vsync_start:
-                self.vsync.value = False
-            elif self.vsync_cnt > vsync_end - 1:
+            if self.vsync_cnt < vsync_start or self.vsync_cnt > vsync_end - 1:
                 self.vsync.value = False
             else:
                 self.vsync.value = True
@@ -166,7 +164,6 @@ class RGBDriver(CocoTBExtLogger):
                     self.log.info(
                         f"Reusing image {img_index-1} {self.img.width}x{self.img.height} @ {self.frequency} Hz"
                     )
-                    pass
                 self.log.info(f"\t{self.img.image_file}")
             else:
                 self.vsync_cnt = self.vsync_cnt + 1
@@ -188,7 +185,7 @@ class RGBDriver(CocoTBExtLogger):
     async def await_start(self):
         while True:
             await RisingEdge(self.clk)
-            if not 0 == self.vsync_cnt or not 0 == self.hsync_cnt:
+            if 0 != self.vsync_cnt or 0 != self.hsync_cnt:
                 return
 
     async def await_image(self, num=1):
