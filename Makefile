@@ -9,6 +9,7 @@ vhdl:
 
 verilog:
 	cd tests/test_verilog ; make clean sim WAVES=0 && ../../rtlflo/combine_results.py
+	cd tests/test_rgb2dvi_verilog ; make clean sim WAVES=0 && ../../rtlflo/combine_results.py
 
 
 lint:
